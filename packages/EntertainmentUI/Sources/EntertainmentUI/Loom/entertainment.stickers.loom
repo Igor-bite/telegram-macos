@@ -25,6 +25,7 @@ import "telegram:refusals"
 import glyphs from "./entertainment.emoji.glyphs.loom"
 import searchRules from "./entertainment.emoji.search.loom"
 import "./entertainment.panel.shared.loom"
+import "telegram:order"
 
 state mode = "common"
 state isSelfChat = false
@@ -442,13 +443,12 @@ on selectTab(id) {
     }
 }
 
-func reordered(items, from, to) = from < to ? slice(items, 0, from) + slice(items, from + 1, to + 1) + [items[from]] + slice(items, to + 1, count(items)) : slice(items, 0, to) + [items[from]] + slice(items, to, from) + slice(items, from + 1, count(items))
 func collectionId(key) = count(split(key, "_")) == 2 ? split(key, "_")[1] : key
 
 on movePack(from, to) {
     let list = packs.installed
     if from != to && from < count(list) && to < count(list) {
-        stickers.reorder("stickers", map(reordered(list, from, to), pack => collectionId(pack.packId)))
+        stickers.reorder("stickers", map(moved(list, from, to), pack => collectionId(pack.packId)))
     }
 }
 

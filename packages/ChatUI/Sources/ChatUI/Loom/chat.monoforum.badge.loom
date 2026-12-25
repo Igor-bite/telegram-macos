@@ -43,3 +43,5 @@ component MonoforumBadge(tab, id, iconEnd = nil, scale = 1) {
             .accessibility(role: "none").hitThrough()
     }
 }
+
+func pinReorderRefused(error) = error != "cancelled" && error != "hidden"

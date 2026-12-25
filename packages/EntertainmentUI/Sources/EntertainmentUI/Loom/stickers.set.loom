@@ -28,6 +28,7 @@ import "telegram:refusals"
 import previewSize from "./sticker-preview-size.loom"
 import packRules from "./stickers.pack.rules.loom"
 import picker from "./entertainment.panel.shared.loom"
+import "telegram:order"
 
 state emoji = false
 state mode = "install"
@@ -106,9 +107,6 @@ func emojiRowCount(total, columns) = floor(total / 32) * emojiRowsPerChunk(colum
 func emojiRowStart(row, columns) = floor(row / emojiRowsPerChunk(columns)) * 32 + row % emojiRowsPerChunk(columns) * columns
 func emojiRowEnd(row, columns, total) = min(emojiRowStart(row, columns) + columns, min((floor(row / emojiRowsPerChunk(columns)) + 1) * 32, total))
 func stickerFiles(pack) = pack.own ? pack.files : sortBy(pack.files, file => file.premium ? 1 : 0)
-func moved(files, original, destination) = original < destination
-    ? slice(files, 0, original) + slice(files, original + 1, destination + 1) + [files[original]] + slice(files, destination + 1, count(files))
-    : slice(files, 0, destination) + [files[original]] + slice(files, destination, original) + slice(files, original + 1, count(files))
 func addTitle(pack, remaining) = buttonCase(count(packs) == 1
     ? (emoji ? l10nPlural("EmojiPack.Add", count(pack.files)) : l10nPlural("StickerPack.Add1", count(pack.files)))
     : (emoji ? l10nPlural("EmojiPack.Sets.Add", remaining) : l10nPlural("StickerPack.Sets.Add1", remaining)))

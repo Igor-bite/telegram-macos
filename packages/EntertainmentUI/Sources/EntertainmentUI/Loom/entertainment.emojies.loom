@@ -31,6 +31,7 @@ import packs from "./entertainment.emoji.pack.geometry.loom"
 import glyphs from "./entertainment.emoji.glyphs.loom"
 import catalog from "./entertainment.emoji.catalog.loom"
 import search from "./entertainment.emoji.search.loom"
+import "telegram:order"
 
 state width = 350
 state height = 450
@@ -453,13 +454,11 @@ on selectPackTab(packId) {
     scroll.to("set_" + packId, "top")
 }
 
-func reordered(items, from, to) = from < to ? slice(items, 0, from) + slice(items, from + 1, to + 1) + [items[from]] + slice(items, to + 1, count(items)) : slice(items, 0, to) + [items[from]] + slice(items, to, from) + slice(items, from + 1, count(items))
-
 on movePack(from, to) {
     let ids = installedIds()
     let shown = map(installedTabs(), "id")
     if from != to && from >= 0 && to >= 0 && from < count(shown) && to < count(shown) {
-        stickers.reorder("emoji", reordered(ids, indexOf(ids, shown[from]), indexOf(ids, shown[to])))
+        stickers.reorder("emoji", moved(ids, indexOf(ids, shown[from]), indexOf(ids, shown[to])))
     }
 }
 

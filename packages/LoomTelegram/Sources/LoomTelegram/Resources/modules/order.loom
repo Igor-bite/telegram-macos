@@ -1,0 +1,4 @@
+export func moved(list, from, to) {
+    let rest = slice(list, 0, from) + slice(list, from + 1)
+    return slice(rest, 0, to) + [list[from]] + slice(rest, to)
+}

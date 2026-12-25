@@ -2,10 +2,6 @@ export func chatMenuEntry(title, id, icon) = ["title": title, "id": id, "icon": 
 export func chatMenuDanger(title, id, icon) = ["title": title, "id": id, "icon": icon, "destructive": true]
 export func chatMenuSep() = ["separator": true]
 
-export func chatListMoved(items, from, to) = from < to
-    ? slice(items, 0, from) + slice(items, from + 1, to + 1) + [items[from]] + slice(items, to + 1, count(items))
-    : slice(items, 0, to) + [items[from]] + slice(items, to, from) + slice(items, from + 1, count(items))
-
 component FolderSelectHeader(title, showToggle, toggleTitle) {
     if showToggle {
         HStack(spacing: 20, alignment: .bottom) {

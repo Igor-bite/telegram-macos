@@ -1,0 +1,11 @@
+test "A row takes its new place and the others keep their order" {
+    expect(moved(["a", "b", "c", "d"], 0, 2) == ["b", "c", "a", "d"])
+    expect(moved(["a", "b", "c", "d"], 3, 1) == ["a", "d", "b", "c"])
+    expect(moved(["a", "b", "c", "d"], 0, 3) == ["b", "c", "d", "a"])
+    expect(moved(["a", "b", "c", "d"], 3, 0) == ["d", "a", "b", "c"])
+    expect(moved(["a", "b"], 1, 1) == ["a", "b"])
+}
+
+test "Records move whole" {
+    expect(moved([["id": 1], ["id": 2]], 0, 1) == [["id": 2], ["id": 1]])
+}

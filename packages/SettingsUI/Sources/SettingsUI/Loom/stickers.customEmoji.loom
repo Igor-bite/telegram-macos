@@ -11,6 +11,7 @@ import navigate
 import ui
 import removals from "telegram:removals"
 import "./stickers.shared.loom"
+import "telegram:order"
 
 state snapshot = nil from stickers.packs("emoji")
 state packs = ["ready": false, "items": []]

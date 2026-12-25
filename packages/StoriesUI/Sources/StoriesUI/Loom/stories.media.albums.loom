@@ -1,6 +1,7 @@
 import "./stories.shared.loom"
 import stories
 import ui
+import "telegram:order"
 
 meta background = "clear"
 meta acceptsFocus = false
@@ -8,8 +9,6 @@ meta acceptsFocus = false
 state data = ["folders": [], "selected": -1, "access": false, "albumsLimit": 16, "hasAddress": false, "ink": nil] from stories.mediaPanel()
 state pending = nil
 state mutation = nil from stories.mediaPending()
-
-func moved(l, from, to) = from < to ? slice(l, 0, from) + slice(l, from + 1, to + 1) + [l[from]] + slice(l, to + 1, count(l)) : slice(l, 0, to) + [l[from]] + slice(l, to, from) + slice(l, from + 1, count(l))
 
 func choosingStories() = data.selecting ?? false
 

@@ -13,6 +13,7 @@ import navigate
 import ui
 import "./stars.gift.link.loom"
 import "telegram:giftcard"
+import "telegram:order"
 
 state peerId = ""
 state collectionGiftsLimit = nil from account.config("stargifts_collection_gifts_limit")
@@ -72,7 +73,6 @@ func directoryGiftTile(g) {
     return [...card, "directory": true, "backdrop": backdrop, "ribbon": ribbon, "avatar": g.senderAvatar ?? card.avatar]
 }
 func perRow(w) = w == 0 ? 3 : giftDirectory() ? clamp(floor((w - 12) / 117), 1, 8) : max(380, w) >= 411 ? 3 : 2
-func moved(l, from, to) = from < to ? slice(l, 0, from) + slice(l, from + 1, to + 1) + [l[from]] + slice(l, to + 1, count(l)) : slice(l, 0, to) + [l[from]] + slice(l, to, from) + slice(l, from + 1, count(l))
 func filtersGifts() = data.filter != nil && any(keys(data.filter), kind => data.filter[kind] != true)
 func findGift(key) = first(data.gifts, g => g.key == key)
 func findCollection(id) = first(data.collections, c => c.id == id)

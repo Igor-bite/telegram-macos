@@ -12,7 +12,7 @@ import ui
 import "./chat.input.bar.loom"
 import "./chat.screen.chrome.view.loom"
 import "./chat.screen.topics.view.loom"
-import "./chat.monoforum.order.loom"
+import "./chat.monoforum.badge.loom"
 import "./chat.history.pins.view.loom"
 import "./chat.history.empty.view.loom"
 import "./chat.history.topic-separator.view.loom"

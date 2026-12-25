@@ -2,6 +2,7 @@ import "./chatlist.fold.loom"
 import "./chatlist.shared.loom"
 import ui
 import previews from "telegram:preview"
+import "telegram:order"
 
 meta background = "clear"
 meta acceptsFocus = false
@@ -172,7 +173,7 @@ on tabReorder(from, to) {
     let fromKey = keyAt(from)
     let toKey = keyAt(to)
     group = withSelected(movedIndex(group.selected, from, to))
-    tabs = chatListMoved(tabs, from, to)
+    tabs = moved(tabs, from, to)
     emit("moveTab", fromKey, toKey)
 }
 

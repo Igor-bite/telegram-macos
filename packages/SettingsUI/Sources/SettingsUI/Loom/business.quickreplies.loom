@@ -11,6 +11,7 @@ import navigate
 import ui
 import previews from "telegram:preview"
 import removals from "telegram:removals"
+import "telegram:order"
 
 state source = nil from business.quickReplies()
 state me = nil from account.me()
@@ -30,7 +31,6 @@ func capacityFooter() = isFull() ? l10n("Premium.Limit.Reached") + " · \(count(
 func shortcutId(name) = (first(source ?? [], r => r.shortcut == name) ?? ["id": nil]).id
 func derived() = ["ready": true, "configured": limitConfig ?? 20, "avatar": me == nil ? "" : me.avatar + ":letters:10",
     "items": map(source, r => ["id": r.shortcut, "preview": r.preview, "total": r.total])]
-func moved(l, from, to) = from < to ? slice(l, 0, from) + slice(l, from + 1, to + 1) + [l[from]] + slice(l, to + 1, count(l)) : slice(l, 0, to) + [l[from]] + slice(l, to, from) + slice(l, from + 1, count(l))
 
 func setEditing(active) {
     let empty = count(replies.items) == 0

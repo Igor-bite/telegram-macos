@@ -29,10 +29,6 @@ func featureMenuEntry(title, id, icon) = ["title": title, "id": id, "icon": icon
 func featureMenuDanger(title, id, icon) = ["title": title, "id": id, "icon": icon, "destructive": true]
 func featureMenuSep() = ["separator": true]
 
-func featureMoved(l, from, to) = from < to
-    ? slice(l, 0, from) + slice(l, from + 1, to + 1) + [l[from]] + slice(l, to + 1, count(l))
-    : slice(l, 0, to) + [l[from]] + slice(l, to, from) + slice(l, from + 1, count(l))
-
 func featureUserTitle(user, anonymousText, deletedText) {
     let first = user.firstName
     let last = user.lastName

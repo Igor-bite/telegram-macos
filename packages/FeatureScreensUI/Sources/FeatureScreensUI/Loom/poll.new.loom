@@ -15,6 +15,7 @@ import account
 import app
 import messages
 import ui
+import "telegram:order"
 
 state appLocale = nil from app.locale()
 state preset = ["isChannel": false, "isQuiz": nil]
@@ -58,10 +59,6 @@ state pendingAttachSlot = ""
 state pendingRewrite = nil
 state adding = false
 state unsaved = false from ui.unsaved(hasDraft())
-
-func moved(list, from, to) = from < to
-    ? slice(list, 0, from) + slice(list, from + 1, to + 1) + [list[from]] + slice(list, to + 1, count(list))
-    : slice(list, 0, to) + [list[from]] + slice(list, to, from) + slice(list, from + 1, count(list))
 
 func isAddOption() = existingOptions != nil
 func isUploading() = any(attachments, entry => (entry.key != "solution" || mode == "quiz") && entry.value.uploading == true)

@@ -10,6 +10,7 @@ import navigate
 import stickers
 import ui
 import "./stickers.shared.loom"
+import "telegram:order"
 
 state data = nil from stickers.preferences()
 state packs = nil from stickers.packs("stickers")

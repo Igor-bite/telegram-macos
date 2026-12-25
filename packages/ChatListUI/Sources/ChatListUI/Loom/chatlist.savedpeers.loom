@@ -17,6 +17,7 @@ import "./chatlist.saved-peer.view.loom"
 import "./chatlist.shared.loom"
 import people from "telegram:people"
 import names from "telegram:names"
+import "telegram:order"
 
 state data = ["ready": false, "items": []] from savedMessages.list()
 state search = ["active": false, "query": "", "responder": false]
@@ -122,7 +123,7 @@ on reorder(from, to) {
     let items = reverse(data.items)
     let pinned = filterEq(items, "pinned", true)
     if from != to && from >= 0 && to >= 0 && from < count(pinned) && to < count(pinned) {
-        let reordered = chatListMoved(pinned, from, to)
+        let reordered = moved(pinned, from, to)
         data.items = reverse(reordered + filterEq(items, "pinned", false))
         savedMessages.reorder(map(reordered, "id"))
     }

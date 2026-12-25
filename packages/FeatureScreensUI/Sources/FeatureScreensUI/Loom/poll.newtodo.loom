@@ -14,6 +14,7 @@ import "./poll.text.loom"
 import account
 import messages
 import ui
+import "telegram:order"
 
 state original = ["mode": "create", "titleEntities": [], "tasks": []]
 state maxTasks = nil from account.config("todo_items_max")
@@ -80,9 +81,6 @@ on reconcile(current, mine, opened, appends) {
 }
 
 func appending() = data.mode == "append"
-func moved(list, from, to) = from < to
-    ? slice(list, 0, from) + slice(list, from + 1, to + 1) + [list[from]] + slice(list, to + 1, count(list))
-    : slice(list, 0, to) + [list[from]] + slice(list, to, from) + slice(list, from + 1, count(list))
 func taskLimit() = max(0, data.taskLimit)
 func canAddTask() = count(tasks) < taskLimit()
 func taskLimitMessage() = l10n("GlobalSearch.Empty.Title.LimitReached")

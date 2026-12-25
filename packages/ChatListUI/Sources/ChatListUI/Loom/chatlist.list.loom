@@ -6,7 +6,6 @@ import app
 import chats
 import "./chatlist.banners.loom"
 import "./chatlist.handwriting.loom"
-import "./chatlist.shared.loom"
 import "./chatlist.swipes.loom"
 import account
 import gifts
@@ -25,6 +24,7 @@ import marks from "./chatlist.row-marks.loom"
 import rowFields from "./chatlist.row-fields.loom"
 import rowMenus from "./chatlist.row-menu.loom"
 import "./chatlist.fold.loom"
+import "telegram:order"
 
 state paging = nil
 state rows = ["head": [], "pinned": [], "rest": []]
@@ -227,7 +227,7 @@ on openSessions() { ui.open("settings.sessions") }
 
 on reorder(from, to) {
     if from != to && from >= 0 && to >= 0 && from < count(rows.pinned) && to < count(rows.pinned) {
-        rows.pinned = chatListMoved(rows.pinned, from, to)
+        rows.pinned = moved(rows.pinned, from, to)
         chats.movePinned(from, to)
     }
 }

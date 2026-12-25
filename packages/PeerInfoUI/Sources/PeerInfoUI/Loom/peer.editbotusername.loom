@@ -9,6 +9,7 @@ import peers
 import time
 import "telegram:refusals"
 import ui
+import "telegram:order"
 
 state peerId = nil
 state data = nil from peers.usernames(peerId)
@@ -20,7 +21,6 @@ func saving() = pending.saving == true
 func ownName() = find(items, u => u.editable)?.username ?? find(data.items ?? [], u => u.editable)?.username ?? data.username ?? data.items[0].username ?? ""
 func activeCount(list) = findIndex(list, u => !u.active) == -1 ? count(list) : findIndex(list, u => !u.active)
 func orderedActiveFirst(list) = filter(list, u => u.active) + filter(list, u => !u.active)
-func moved(list, from, to) = from < to ? slice(list, 0, from) + slice(list, from + 1, to + 1) + [list[from]] + slice(list, to + 1, count(list)) : slice(list, 0, to) + [list[from]] + slice(list, to, from) + slice(list, from + 1, count(list))
 func status(u) = l10n(u.active ? "Username.Active" : "Username.NotActive")
 
 on willAppear() { visible = true }

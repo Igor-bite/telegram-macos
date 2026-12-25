@@ -1,6 +1,6 @@
 import text
 import "./chat.monoforum.badge.loom"
-import "./chat.monoforum.order.loom"
+import "telegram:order"
 
 func topicTabs(v) {
     let create = v.hasForum && (v.forumManagedByUser ?? v.managed)
@@ -15,7 +15,7 @@ func firstPinned(m) = max(0, findIndex(m.rows, r => r.pinnedIndex != nil))
 func lastPinned(m) = firstPinned(m) + count(m.rows, r => r.pinnedIndex != nil)
 
 func canMovePinned(m, from, to) = from >= 0 && to >= 0 && from < lastPinned(m) - firstPinned(m) && to < lastPinned(m) - firstPinned(m)
-func movedPinned(m, from, to) = movedTopicIds(map(filter(m.rows, r => r.pinnedIndex != nil), r => r.thread), from, to)
+func movedPinned(m, from, to) = moved(map(filter(m.rows, r => r.pinnedIndex != nil), r => r.thread), from, to)
 
 func topicTitle(r) = r.mode == "all" ? l10n("Chat.MonoforumUI.AllTab") : (r.mode == "new" ? l10n("ChatMonoforum.NewChat") : r.t ?? "")
 func topicTitleSize(r) = text.measure(topicTitle(r), ["style": "appText", "truncation": "middle"], 70, 2)

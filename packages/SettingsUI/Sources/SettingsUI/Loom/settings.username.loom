@@ -17,6 +17,7 @@ import time
 import ui
 import publicNames from "telegram:usernames"
 import "telegram:refusals"
+import "telegram:order"
 
 state me = nil from account.me()
 state usernames = ["username": "", "items": nil] from peers.usernames(me != nil ? me.id : nil)
@@ -68,7 +69,6 @@ func showSaveState() {
 }
 func failText(st) = st.availability == "purchaseAvailable" ? l10n("Username.UsernamePurchaseAvailable") : publicNames.refusal(st.format != "" ? st.format : st.availability)
 func failColor(st) = st.availability == "purchaseAvailable" ? "secondary" : "red"
-func moved(l, from, to) = from < to ? slice(l, 0, from) + slice(l, from + 1, to + 1) + [l[from]] + slice(l, to + 1, count(l)) : slice(l, 0, to) + [l[from]] + slice(l, to, from) + slice(l, from + 1, count(l))
 
 on change(slot) {
     if slot == "usernames" {

@@ -5,7 +5,7 @@ import ui
 import "./chat.header.part.common.loom"
 import "./chat.header.part.layout.loom"
 import "./chat.monoforum.badge.loom"
-import "./chat.monoforum.order.loom"
+import "telegram:order"
 
 func searchPixelFloor(value, scale) = floor(value * scale) / scale
 
@@ -399,9 +399,9 @@ component HeaderMonoforum(p, width, ns, pinnedOrder, motion = false) {
                     let ids = map(filter(p.items, tab => tab.pinnedIndex != nil), tab => tab.id)
                     let order = pinnedOrder.peer == p.peerId && pinnedOrder.base == ids ? pinnedOrder.ids : ids
                     if from >= 0 && to >= 0 && from < count(order) && to < count(order) {
-                        let moved = movedTopicIds(order, from, to)
-                        pinnedOrder = ["peer": p.peerId, "base": ids, "ids": moved]
-                        try { await chats.setPinnedTopics(p.peerId, moved) }
+                        let next = moved(order, from, to)
+                        pinnedOrder = ["peer": p.peerId, "base": ids, "ids": next]
+                        try { await chats.setPinnedTopics(p.peerId, next) }
                         catch error { if pinReorderRefused(error) { ui.info(l10n("UnknownError")) } }
                     }
                 }

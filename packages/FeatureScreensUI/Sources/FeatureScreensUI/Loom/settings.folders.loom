@@ -16,6 +16,7 @@ import actions from "./sidebar.folder.actions.loom"
 import ui
 import folders
 import counts from "telegram:counts"
+import "telegram:order"
 
 state data = nil from folders.list()
 state appearance = nil from settings.get("app.folder_tabs")
@@ -94,13 +95,13 @@ func reorderFolder(from, to) {
     let size = count(data.filters)
     if from != to && from >= 0 && to >= 0 && from < size && to < size {
         let hiddenBefore = compactLayout() ? findIndex(data.filters, f => f.all) : nil
-        let moved = featureMoved(data.filters, from, to)
-        data["filters"] = moved
+        let next = moved(data.filters, from, to)
+        data["filters"] = next
         folders.move(from, to)
         if hiddenBefore != nil && hiddenBefore >= 0 {
-            let hiddenAfter = findIndex(moved, f => f.all)
+            let hiddenAfter = findIndex(next, f => f.all)
             if hiddenAfter != nil && hiddenAfter >= 0 && hiddenAfter != hiddenBefore {
-                data["filters"] = featureMoved(moved, hiddenAfter, hiddenBefore)
+                data["filters"] = moved(next, hiddenAfter, hiddenBefore)
                 folders.move(hiddenAfter, hiddenBefore)
             }
         }

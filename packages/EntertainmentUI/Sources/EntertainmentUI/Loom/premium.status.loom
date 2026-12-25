@@ -9,6 +9,7 @@ import itemRules from "./entertainment.emoji.item.rules.loom"
 import glyphs from "./entertainment.emoji.glyphs.loom"
 import rules from "./entertainment.emoji.catalog.loom"
 import searchRules from "./entertainment.emoji.search.loom"
+import "telegram:order"
 
 requires account
 meta background = "card"
@@ -75,8 +76,6 @@ func canClearRecent(section) = section.id == "recentlyUsed" && any(section.items
 func sectionTitleKey(section) = section.id != "recentlyUsed" ? section.titleKey : canClearRecent(section) ? "Reactions.RecentlyUsed" : "Reactions.Popular"
 func categoryEmoji(group) = count(group.identifiers ?? []) > 0 ? group.identifiers[0] : ""
 
-
-func reordered(items, from, to) = from < to ? slice(items, 0, from) + slice(items, from + 1, to + 1) + [items[from]] + slice(items, to + 1, count(items)) : slice(items, 0, to) + [items[from]] + slice(items, to, from) + slice(items, from + 1, count(items))
 
 on change(name) {
     if name == "catalog" {
@@ -314,7 +313,7 @@ PageColumn(role: "card") {
                         .moveDisabled(!pack.installed)
                 }.onMove {
                     if from != to && tabs[from].installed && tabs[to].installed {
-                        tabs = reordered(tabs, from, to)
+                        tabs = moved(tabs, from, to)
                         stickers.reorder("emoji", map(filter(tabs, "installed"), tab => substring(tab.id, 5)))
                     }
                 }

@@ -16,6 +16,7 @@ import counts from "telegram:counts"
 import usernames from "telegram:usernames"
 import removals from "telegram:removals"
 import "telegram:refusals"
+import "telegram:order"
 
 state peerId = ""
 state isChannel = true
@@ -121,7 +122,6 @@ func validationText(check) = check.status == "available" ? l10n("UsernameSetting
     check.status == "purchaseAvailable" ? l10n("Channel.Username.UsernamePurchaseAvailable") : usernames.refusal(check.status == "taken" ? "taken" : check.format)
 func activeCount(list) = findIndex(list, u => !u.active) == -1 ? count(list) : findIndex(list, u => !u.active)
 func orderedActiveFirst(list) = filter(list, u => u.active) + filter(list, u => !u.active)
-func moved(list, from, to) = from < to ? slice(list, 0, from) + slice(list, from + 1, to + 1) + [list[from]] + slice(list, to + 1, count(list)) : slice(list, 0, to) + [list[from]] + slice(list, to, from) + slice(list, from + 1, count(list))
 func usernameStatus(u) = l10n(u.active ? "Username.Active" : "Username.NotActive")
 func barState() = ["title": typeOptions() ? "Modal.Save" : "Navigation.Done", "enabled": doneEnabled(), "loading": busy == "save"]
 func scoped(key) = key + (isGroup() ? ".Group" : ".Channel")

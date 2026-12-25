@@ -17,12 +17,12 @@ meta border = false
 meta analytics = "media_player.playlist"
 meta overlayContext = "profilePlayback.title profilePlayback.artist profilePlayback.playing"
 
-import "./feature.shared.loom"
 import audioPlayer
 import audioPlaylist
 import playlist from "./audio.playlist.presentation.loom"
 import scroll
 import ui
+import "telegram:order"
 
 state compact = compactPlayer == 1
 state inlinePanel = false
@@ -235,7 +235,7 @@ on reordered(from, to) {
     let items = reorderedItems ?? tracks.items
     if tracks.movable && from >= 0 && to >= 0 && from < count(items) && to < count(items) && from != to {
         let after = to == 0 ? nil : items[from < to ? to : to - 1].id
-        reorderedItems = featureMoved(items, from, to)
+        reorderedItems = moved(items, from, to)
         audioPlaylist.move(items[from].id, after)
     }
 }
